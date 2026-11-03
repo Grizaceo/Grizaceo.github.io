@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00.900 --> 00:03.652
+AI can draft a legal brief in seconds.
+
+00:03.872 --> 00:08.247
+It can also cite an article that does not exist, and sound just as sure.
+
+00:08.567 --> 00:10.850
+In a courtroom, that is not a typo.
+
+00:12.400 --> 00:14.501
+Diké takes the opposite approach.
+
+00:14.771 --> 00:16.643
+Verify less. Prove it.
+
+00:18.192 --> 00:29.874
+Diké checks every statutory citation in a brief against a local, hash-identified copy of Chilean law: 25 statutes, 8,544 articles.
+
+00:29.944 --> 00:31.616
+It runs fully offline.
+
+00:31.687 --> 00:34.483
+And when it cannot prove a citation, it says so.
+
+00:35.733 --> 00:39.711
+Here is a synthetic Chilean labor brief with six citations.
+
+00:39.781 --> 00:42.806
+Four of them are real articles of the Labor Code.
+
+00:42.876 --> 00:44.891
+One names no statute at all.
+
+00:44.961 --> 00:47.800
+And one cites an article that does not exist.
+
+00:49.050 --> 00:50.727
+We run the check, offline.
+
+00:52.997 --> 01:03.387
+Articles 161, 162, 163 and 168 are verified: each one exists in the corpus, has citable text, and is in force.
+
+01:03.458 --> 01:09.007
+Article 60 is refused as ambiguous: that number exists in more than one code.
+
+01:09.076 --> 01:15.158
+Article 9999 is refused as unresolvable: it is not in the corpus.
+
+01:15.228 --> 01:17.924
+Diké exits with an error instead of guessing.
+
+01:19.374 --> 01:22.485
+For what it did verify, Diké emits a commitment.
+
+01:22.555 --> 01:28.494
+It lists only the verified provisions, the hash of each source text, the corpus hash, and the counts.
+
+01:28.564 --> 01:33.843
+None of the brief goes in: no prose, no file path, no rejected citation.
+
+01:33.913 --> 01:37.584
+And the commitment is signed with Ed25519.
+
+01:39.034 --> 01:42.265
+Anyone can check it, offline, without Diké's code.
+
+01:42.635 --> 01:44.890
+With a short standalone Python script.
+
+01:46.560 --> 01:52.646
+Or with no Python at all: jq, sha256sum and OpenSSL.
+
+01:54.596 --> 01:59.307
+Now change one number. Claim six verified citations instead of four.
+
+01:59.877 --> 02:01.500
+Verification fails.
+
+02:03.250 --> 02:05.576
+Diké is precise about its limits.
+
+02:05.646 --> 02:09.031
+The signature is not an accredited legal timestamp.
+
+02:09.101 --> 02:11.867
+It proves that a key signed, not who holds it.
+
+02:11.937 --> 02:15.992
+And it does not judge the legal argument. That stays with the lawyer.
+
+02:17.242 --> 02:21.216
+Neither the commitment nor its verifiers know anything about Chile.
+
+02:21.286 --> 02:26.862
+A new jurisdiction brings its own corpus and citation detector. The proof stays the same.
+
+02:28.512 --> 02:32.174
+Clone it, run it offline, and check every claim yourself.
+
+02:32.544 --> 02:34.693
+Diké. Verify less. Prove it.
